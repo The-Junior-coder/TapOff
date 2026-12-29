@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.TapOff" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="colorPrimary">@color/tapoff_black</item>
+        <item name="colorPrimaryDark">@color/tapoff_black</item>
+        <item name="colorAccent">@color/tapoff_black</item>
+        <item name="android:windowBackground">@color/tapoff_background</item>
+        <item name="android:statusBarColor">@color/tapoff_background</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

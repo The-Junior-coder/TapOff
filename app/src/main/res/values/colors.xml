@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="tapoff_background">#F8F9FA</color>
+    <color name="tapoff_surface">#FFFFFF</color>
+    <color name="tapoff_border">#E5E7EB</color>
+    <color name="tapoff_black">#111111</color>
+    <color name="tapoff_text_primary">#111827</color>
+    <color name="tapoff_text_secondary">#4B5563</color>
+    <color name="tapoff_text_muted">#6B7280</color>
+    <color name="tapoff_white">#FFFFFF</color>
+
+    <color name="tapoff_status_enabled_bg">#DCFCE7</color>
+    <color name="tapoff_status_enabled_text">#166534</color>
+    <color name="tapoff_status_disabled_bg">#FEE2E2</color>
+    <color name="tapoff_status_disabled_text">#991B1B</color>
+
+    <color name="tapoff_warning_bg">#FEF3C7</color>
+    <color name="tapoff_warning_border">#F59E0B</color>
+    <color name="tapoff_warning_text">#92400E</color>
+
+    <color name="ic_launcher_background">#FFFFFF</color>
+</resources>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TapOff</string>
+    <string name="app_tagline">Open the system power menu without pressing your power button.</string>
+
+    <!-- Accessibility Service -->
+    <string name="accessibility_service_description">TapOff uses Accessibility solely to open the Android system power menu (Power Off / Restart) and display an optional floating power button. It never reads screen content, keystrokes, or personal data.</string>
+    <string name="status_section_title">Accessibility Service</string>
+    <string name="status_enabled">Enabled</string>
+    <string name="status_disabled">Disabled</string>
+    <string name="status_enabled_detail">TapOff is active and ready to open the system power menu.</string>
+    <string name="status_disabled_detail">Enable TapOff in Android Accessibility settings to use the Quick Settings tile and floating power button.</string>
+    <string name="btn_enable_accessibility">Enable Accessibility</string>
+    <string name="btn_open_accessibility_settings">Accessibility Settings</string>
+    <string name="oem_hint">On Android 13+ or some devices (Samsung, Xiaomi, OPPO), look under "Downloaded apps" or allow "Restricted settings" in App Info if the toggle is grayed out.</string>
+
+    <!-- Floating Button -->
+    <string name="floating_section_title">Floating Power Button</string>
+    <string name="floating_section_desc">A minimal black power button that stays on your screen. Drag it anywhere; tap it to open the power menu.</string>
+    <string name="btn_show_floating">Show Floating Button</string>
+    <string name="btn_hide_floating">Hide Floating Button</string>
+    <string name="floating_status_visible">Currently visible on screen</string>
+    <string name="floating_status_hidden">Currently hidden</string>
+    <string name="floating_status_requires_service">Enable the Accessibility Service above to show the floating button.</string>
+    <string name="floating_button_content_desc">TapOff floating power button. Tap to open power menu, or drag to move.</string>
+
+    <!-- Test Power Menu -->
+    <string name="btn_test_power_menu">Test Power Menu</string>
+    <string name="test_power_menu_disabled_msg">Please enable the TapOff Accessibility Service first.</string>
+    <string name="power_menu_failed_msg">Could not open the system power menu on this device. Try toggling the TapOff Accessibility Service off and back on.</string>
+
+    <!-- Quick Settings Tile -->
+    <string name="tile_section_title">Quick Settings Tile</string>
+    <string name="tile_instructions">1. Swipe down twice from the top of your screen to open Quick Settings.\n2. Tap the Edit (pencil) icon.\n3. Find "TapOff" and drag it into your active tiles.\n4. Tap the TapOff tile anytime to open the power menu.</string>
+    <string name="tile_subtitle_ready">Ready</string>
+    <string name="tile_subtitle_setup">Setup required</string>
+    <string name="tile_setup_banner">Quick Settings tile tapped: enable the TapOff Accessibility Service below so the tile can open your power menu.</string>
+    <string name="tile_action_failed_toast">TapOff could not open the power menu. Please check Accessibility settings.</string>
+
+    <!-- Privacy -->
+    <string name="privacy_section_title">Privacy &amp; Permissions</string>
+    <string name="privacy_explanation">Why Accessibility?\nAndroid restricts opening the system Power Off / Restart dialog to Accessibility Services (GLOBAL_ACTION_POWER_DIALOG) and uses Accessibility Overlays to draw the floating button without extra overlay permissions.\n\nStrict Privacy:\n• No window-content retrieval (canRetrieveWindowContent = false)\n• No screen reading or keystroke logging\n• No personal data collected\n• No Internet permission — TapOff cannot send any data</string>
+
+    <!-- Error Handling -->
+    <string name="error_accessibility_settings_unavailable">Could not open Accessibility settings directly. Please open Settings → Accessibility → TapOff manually.</string>
+    <string name="error_overlay_failed">Unable to display the floating power button (%1$s). You can still use the Quick Settings tile.</string>
+</resources>
