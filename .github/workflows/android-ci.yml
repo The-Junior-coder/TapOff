@@ -74,11 +74,13 @@ jobs:
           TAPOFF_KEY_PASSWORD: ${{ secrets.TAPOFF_KEY_PASSWORD }}
         run: ./gradlew assembleRelease --stacktrace
 
-      - name: Verify release APK signature
+      - name: Verify release APK signature & Android 10 compatibility
         if: steps.keystore.outputs.signed == 'true'
         run: |
           APKSIGNER="${ANDROID_HOME}/build-tools/35.0.0/apksigner"
-          "$APKSIGNER" verify --print-certs app/build/outputs/apk/release/app-release.apk
+          AAPT2="${ANDROID_HOME}/build-tools/35.0.0/aapt2"
+          "$APKSIGNER" verify --verbose --min-sdk-version 29 --print-certs app/build/outputs/apk/release/app-release.apk
+          "$AAPT2" dump badging app/build/outputs/apk/release/app-release.apk | grep -E "package:|sdkVersion:|targetSdkVersion:"
 
       - name: Upload signed release APK artifact
         if: steps.keystore.outputs.signed == 'true'
