@@ -47,3 +47,43 @@ jobs:
           name: tapoff-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+
+      - name: Decode release keystore (if configured)
+        id: keystore
+        env:
+          TAPOFF_KEYSTORE_BASE64: ${{ secrets.TAPOFF_KEYSTORE_BASE64 }}
+          TAPOFF_KEYSTORE_PASSWORD: ${{ secrets.TAPOFF_KEYSTORE_PASSWORD }}
+          TAPOFF_KEY_ALIAS: ${{ secrets.TAPOFF_KEY_ALIAS }}
+          TAPOFF_KEY_PASSWORD: ${{ secrets.TAPOFF_KEY_PASSWORD }}
+        run: |
+          if [ -n "$TAPOFF_KEYSTORE_BASE64" ] && [ -n "$TAPOFF_KEYSTORE_PASSWORD" ] && [ -n "$TAPOFF_KEY_ALIAS" ] && [ -n "$TAPOFF_KEY_PASSWORD" ]; then
+            KEYSTORE_FILE="${RUNNER_TEMP}/tapoff-release.jks"
+            printf '%s' "$TAPOFF_KEYSTORE_BASE64" | base64 -d > "$KEYSTORE_FILE"
+            echo "signed=true" >> "$GITHUB_OUTPUT"
+            echo "keystore_path=$KEYSTORE_FILE" >> "$GITHUB_OUTPUT"
+          else
+            echo "signed=false" >> "$GITHUB_OUTPUT"
+            echo "Release signing secrets not configured; building unsigned release APK to verify R8."
+          fi
+
+      - name: Build release APK
+        env:
+          TAPOFF_KEYSTORE_PATH: ${{ steps.keystore.outputs.keystore_path }}
+          TAPOFF_KEYSTORE_PASSWORD: ${{ secrets.TAPOFF_KEYSTORE_PASSWORD }}
+          TAPOFF_KEY_ALIAS: ${{ secrets.TAPOFF_KEY_ALIAS }}
+          TAPOFF_KEY_PASSWORD: ${{ secrets.TAPOFF_KEY_PASSWORD }}
+        run: ./gradlew assembleRelease --stacktrace
+
+      - name: Verify release APK signature
+        if: steps.keystore.outputs.signed == 'true'
+        run: |
+          APKSIGNER="${ANDROID_HOME}/build-tools/35.0.0/apksigner"
+          "$APKSIGNER" verify --print-certs app/build/outputs/apk/release/app-release.apk
+
+      - name: Upload signed release APK artifact
+        if: steps.keystore.outputs.signed == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: tapoff-release-apk
+          path: app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
