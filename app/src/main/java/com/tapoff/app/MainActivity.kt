@@ -117,7 +117,10 @@ class MainActivity : AppCompatActivity() {
             }
 
             when (PowerAccessibilityService.triggerPowerMenu(this)) {
-                PowerAccessibilityService.PowerMenuResult.SUCCESS -> Unit
+                PowerAccessibilityService.PowerMenuResult.SUCCESS -> {
+                    powerMenuFailedFromTile = false
+                    refreshUi()
+                }
                 PowerAccessibilityService.PowerMenuResult.SERVICE_DISABLED -> {
                     Toast.makeText(
                         this,
@@ -146,23 +149,35 @@ class MainActivity : AppCompatActivity() {
         val serviceRunning = PowerAccessibilityService.isRunning
         val fullyActive = serviceEnabled && serviceRunning
 
-        if (fullyActive) {
-            tileSetupRequested = false
-            tvAccessibilityStatus.text = getString(R.string.status_enabled)
-            tvAccessibilityStatus.setBackgroundResource(R.drawable.bg_status_enabled)
-            tvAccessibilityStatus.setTextColor(
-                ContextCompat.getColor(this, R.color.tapoff_status_enabled_text)
-            )
-            tvAccessibilityDetail.text = getString(R.string.status_enabled_detail)
-            btnEnableAccessibility.text = getString(R.string.btn_open_accessibility_settings)
-        } else {
-            tvAccessibilityStatus.text = getString(R.string.status_disabled)
-            tvAccessibilityStatus.setBackgroundResource(R.drawable.bg_status_disabled)
-            tvAccessibilityStatus.setTextColor(
-                ContextCompat.getColor(this, R.color.tapoff_status_disabled_text)
-            )
-            tvAccessibilityDetail.text = getString(R.string.status_disabled_detail)
-            btnEnableAccessibility.text = getString(R.string.btn_enable_accessibility)
+        when {
+            fullyActive -> {
+                tileSetupRequested = false
+                tvAccessibilityStatus.text = getString(R.string.status_enabled)
+                tvAccessibilityStatus.setBackgroundResource(R.drawable.bg_status_enabled)
+                tvAccessibilityStatus.setTextColor(
+                    ContextCompat.getColor(this, R.color.tapoff_status_enabled_text)
+                )
+                tvAccessibilityDetail.text = getString(R.string.status_enabled_detail)
+                btnEnableAccessibility.text = getString(R.string.btn_open_accessibility_settings)
+            }
+            serviceEnabled -> {
+                tvAccessibilityStatus.text = getString(R.string.status_restarting)
+                tvAccessibilityStatus.setBackgroundResource(R.drawable.bg_status_disabled)
+                tvAccessibilityStatus.setTextColor(
+                    ContextCompat.getColor(this, R.color.tapoff_status_disabled_text)
+                )
+                tvAccessibilityDetail.text = getString(R.string.status_restarting_detail)
+                btnEnableAccessibility.text = getString(R.string.btn_open_accessibility_settings)
+            }
+            else -> {
+                tvAccessibilityStatus.text = getString(R.string.status_disabled)
+                tvAccessibilityStatus.setBackgroundResource(R.drawable.bg_status_disabled)
+                tvAccessibilityStatus.setTextColor(
+                    ContextCompat.getColor(this, R.color.tapoff_status_disabled_text)
+                )
+                tvAccessibilityDetail.text = getString(R.string.status_disabled_detail)
+                btnEnableAccessibility.text = getString(R.string.btn_enable_accessibility)
+            }
         }
 
         val floatingEnabled = prefs.isFloatingButtonEnabled()

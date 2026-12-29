@@ -98,6 +98,7 @@ class PowerAccessibilityService : AccessibilityService() {
         if (visible) {
             showFloatingButtonInternal()
         } else {
+            lastOverlayError = null
             removeFloatingButtonInternal()
         }
         notifyStateChanged()
@@ -299,10 +300,15 @@ class PowerAccessibilityService : AccessibilityService() {
         val displayMetrics = DisplayMetrics().also { dm ->
             wm?.defaultDisplay?.getRealMetrics(dm)
         }
-        val fallbackTopInset = (24 * resources.displayMetrics.density).roundToInt()
+        val statusBarResId = resources.getIdentifier("status_bar_height", "dimen", "android")
+        val topInset = if (statusBarResId > 0) {
+            resources.getDimensionPixelSize(statusBarResId)
+        } else {
+            (24 * resources.displayMetrics.density).roundToInt()
+        }
         val width = if (displayMetrics.widthPixels > 0) displayMetrics.widthPixels else resources.displayMetrics.widthPixels
         val height = if (displayMetrics.heightPixels > 0) displayMetrics.heightPixels else resources.displayMetrics.heightPixels
-        return Triple(width, height, fallbackTopInset)
+        return Triple(width, height, topInset)
     }
 
     private fun requestTileUpdate() {

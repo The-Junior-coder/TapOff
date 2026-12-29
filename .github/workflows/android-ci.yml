@@ -66,21 +66,22 @@ jobs:
             echo "Release signing secrets not configured; building unsigned release APK to verify R8."
           fi
 
-      - name: Build release APK
+      - name: Build release APK and App Bundle
         env:
           TAPOFF_KEYSTORE_PATH: ${{ steps.keystore.outputs.keystore_path }}
           TAPOFF_KEYSTORE_PASSWORD: ${{ secrets.TAPOFF_KEYSTORE_PASSWORD }}
           TAPOFF_KEY_ALIAS: ${{ secrets.TAPOFF_KEY_ALIAS }}
           TAPOFF_KEY_PASSWORD: ${{ secrets.TAPOFF_KEY_PASSWORD }}
-        run: ./gradlew assembleRelease --stacktrace
+        run: ./gradlew assembleRelease bundleRelease --stacktrace
 
-      - name: Verify release APK signature & Android 10 compatibility
+      - name: Verify release APK and AAB signatures & Android 10 compatibility
         if: steps.keystore.outputs.signed == 'true'
         run: |
           APKSIGNER="${ANDROID_HOME}/build-tools/35.0.0/apksigner"
           AAPT2="${ANDROID_HOME}/build-tools/35.0.0/aapt2"
           "$APKSIGNER" verify --verbose --min-sdk-version 29 --print-certs app/build/outputs/apk/release/app-release.apk
           "$AAPT2" dump badging app/build/outputs/apk/release/app-release.apk | grep -E "package:|sdkVersion:|targetSdkVersion:"
+          jarsigner -verify -certs app/build/outputs/bundle/release/app-release.aab
 
       - name: Upload signed release APK artifact
         if: steps.keystore.outputs.signed == 'true'
@@ -88,4 +89,12 @@ jobs:
         with:
           name: tapoff-release-apk
           path: app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
+
+      - name: Upload signed release AAB artifact
+        if: steps.keystore.outputs.signed == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: tapoff-release-aab
+          path: app/build/outputs/bundle/release/app-release.aab
           if-no-files-found: error

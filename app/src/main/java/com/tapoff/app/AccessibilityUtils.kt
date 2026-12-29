@@ -10,10 +10,6 @@ import android.view.accessibility.AccessibilityManager
 object AccessibilityUtils {
 
     fun isAccessibilityServiceEnabled(context: Context): Boolean {
-        if (PowerAccessibilityService.isRunning) {
-            return true
-        }
-
         val expectedComponent = ComponentName(context, PowerAccessibilityService::class.java)
         val am = context.getSystemService(Context.ACCESSIBILITY_SERVICE) as? AccessibilityManager
         val enabledServices = am?.getEnabledAccessibilityServiceList(
@@ -30,16 +26,37 @@ object AccessibilityUtils {
             }
         }
 
+        val masterEnabled = Settings.Secure.getInt(
+            context.contentResolver,
+            Settings.Secure.ACCESSIBILITY_ENABLED,
+            0
+        ) == 1
+        if (!masterEnabled) {
+            return false
+        }
+
         val enabledSetting = Settings.Secure.getString(
             context.contentResolver,
             Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES
         ) ?: return false
 
-        val flattened = expectedComponent.flattenToString()
-        val shortFlattened = expectedComponent.flattenToShortString()
-        return enabledSetting.split(':').any {
-            it.equals(flattened, ignoreCase = true) ||
-                it.equals(shortFlattened, ignoreCase = true)
+        return isComponentInEnabledList(
+            enabledSetting = enabledSetting,
+            flattened = expectedComponent.flattenToString(),
+            shortFlattened = expectedComponent.flattenToShortString()
+        )
+    }
+
+    internal fun isComponentInEnabledList(
+        enabledSetting: String,
+        flattened: String,
+        shortFlattened: String
+    ): Boolean {
+        if (enabledSetting.isBlank()) return false
+        return enabledSetting.split(':').any { entry ->
+            val trimmed = entry.trim()
+            trimmed.equals(flattened, ignoreCase = true) ||
+                trimmed.equals(shortFlattened, ignoreCase = true)
         }
     }
 

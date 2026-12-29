@@ -7,8 +7,10 @@
     <string name="accessibility_service_description">TapOff uses Accessibility solely to open the Android system power menu (Power Off / Restart) and display an optional floating power button. It never reads screen content, keystrokes, or personal data.</string>
     <string name="status_section_title">Accessibility Service</string>
     <string name="status_enabled">Enabled</string>
+    <string name="status_restarting">Needs Restart</string>
     <string name="status_disabled">Disabled</string>
     <string name="status_enabled_detail">TapOff is active and ready to open the system power menu.</string>
+    <string name="status_restarting_detail">TapOff is enabled in settings, but Android has not bound the service yet (or stopped it in the background). Toggle TapOff off and back on in Accessibility Settings, and allow background running if prompted.</string>
     <string name="status_disabled_detail">Enable TapOff in Android Accessibility settings to use the Quick Settings tile and floating power button.</string>
     <string name="btn_enable_accessibility">Enable Accessibility</string>
     <string name="btn_open_accessibility_settings">Accessibility Settings</string>
